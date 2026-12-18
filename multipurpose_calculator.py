@@ -32,7 +32,8 @@ class Calculate_Basic:
     while True:
       Minuend_input = input("Input the Minuend or first value of your problem: ").lower().strip()
       if Minuend_input.startswith("quit"):
-        return "You have chosen to recall"
+        print ("You have chosen to recall")
+        return None
       try:
         Processed_Minuend = float(Minuend_input)
       except ValueError:
@@ -42,7 +43,8 @@ class Calculate_Basic:
       while True:
         Subtrahend_input = input("Now input the subtrahend or second value of your problem: ").lower().strip()
         if Subtrahend_input.startswith("quit"):
-          return "You have chosen to quit at this point."
+          print("You have chosen to quit at this point.")
+          return None
         try:
           Processed_Subtrahend = float(Subtrahend_input)
         except ValueError:
@@ -57,7 +59,8 @@ class Calculate_Basic:
     while True:
       Factors_input = input("How many factors do you need to find the product: ").lower().strip()
       if Factors_input.startswith("quit"):
-        return "You have chosen to recall"
+        print("You have chosen to recall")
+        return None
       try:
         Factors_Amount = int(Factors_input)
       except ValueError:
@@ -118,11 +121,91 @@ class Calculate_Basic:
       return (f"Here is your Quotient: {Quotient}")
 
   def powers():
-    pass
+    while True:
+      base_input = input("The number being powered or base: ").lower().strip()
+      if base_input.startswith("quit"):
+        print("You have chosen to recall")
+        return None
+      try:
+        processed_base = float(base_input)
+      except ValueError:
+        print("Invalid input, could you try again.")
+        continue
+      base = processed_base
+      while True:
+        exponent_input = input("Input the power of the base, only integer form: ").lower().strip()
+        if exponent_input.startswith("quit"):
+          print("You have chosen to recall at this point")
+          return None
+        try:
+          processed_exponent = int(exponent_input)
+        except valueError:
+          print("Invalid input, could you try again.")
+          continue
+        if processed_exponent < 0:
+          print("Invalid input because of negative power.")
+        exponent = processed_exponent
+        break
+      product = None
+      if exponent == 0:
+        product = 1
+      else:
+        product = base**exponent
+      return(f"Here is the product: {product}")
+      
   def roots():
-    pass
+    while True:
+      radical_input = input("Input the power of the root, in integer form: ").lower().strip()
+      if radical_input.startswith("quit"):
+        print("You have chosen to recall")
+        return None
+      try:
+        processed_radical = int(radical_input)
+      except ValueError:
+        print("Invalid input, could you try again.")
+        continue
+      if processed_radical < 0:
+        print("Invalid input, radicand is negative")
+        continue
+      radical = processed_radical
+      while True:
+        Radicand_input = input("Input the radicand or the value inside the radical: ").lower().strip()
+        if Radicand_input.startswith("quit"):
+          print("You have chosen to recall at this point")
+          return None
+        try:
+          processed_radicand = float(Radicand_input)
+        except ValueError:
+          print("Invalid input, could you try again.")
+          continue
+        radicand = processed_radicand
+        break
+      root = None
+      if radicand < 0 and radical % 2 == 0 and radical <= 0:
+        return ("Null")
+      elif radicand < 0 and radical % 2 != 0:
+        root = radicand**(1/radical)
+      return(f"Here is the root of √{radical}: {root}")
   def factorial():
-    pass
+    while True:
+      factorial_input = input("Input the value of the factorial: ").lower().strip()
+      if factorial_input.startswith("quit"):
+        print("You have chosen to recall at this point")
+        return None
+      try:
+        processed_factorial = int(factorial_input)
+      except ValueError:
+        print("Invalid input, could you try again.")
+        continue
+      factorial = processed_factorial
+      initial_value = factorial
+      factor = factorial - 1
+      for factor in range(factorial):
+        if factor >= 1:
+          initial_value *= factor
+          factor -= 1
+        else:
+          return (f"Here is the value of the factorial: {initial_value}")
 
 class 2Dimensional:
   def Calculate_Area():
